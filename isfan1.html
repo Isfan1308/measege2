@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Message</title>
+    <style>
+        body {
+            background-color: rgb(255, 255, 255);
+            color: rgb(255, 0, 0);
+            font-family: monospace;
+            font-size: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div id="text"></div>
+
+<script>
+    const message = "I really love you so much, Jasmina. Every moment with you matters to me.";
+    let index = 0;
+
+    function typeText() {
+        if (index < message.length) {
+            const char = message.charAt(index);
+            document.getElementById("text").textContent += char;
+            index++;
+
+            let delay = 80; // обычная скорость
+
+            // небольшие паузы
+            if (char === "," ) delay = 300;
+            if (char === ".") delay = 600;
+
+            setTimeout(typeText, delay);
+        }
+    }
+
+    window.onload = typeText;
+</script>
+
+</body>
+</html>
